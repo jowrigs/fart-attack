@@ -1,7 +1,7 @@
 // Build for the Higgsfield game project (https://fart-attack.higgsfield.app).
 // higgsfield-site/ is that project's git repo (cloned via `higgsfield website repo-access`,
 // ignored here). Its app/public/ is served as static files, so this build replaces it with
-// the game, adds the og:* tags the marketplace card needs, and ships the cover image.
+// the game, adds the og:* tags the marketplace card needs, and ships the thumbnail (made with Codex).
 // Then: commit + push in higgsfield-site/, `higgsfield website deploy <id>`.
 import { readFileSync } from 'node:fs';
 import { defineConfig } from 'vite';
@@ -20,7 +20,7 @@ export default defineConfig({
         const meta = {
           'og:title': TITLE,
           'og:description': DESCRIPTION,
-          'og:image': `${SITE}/cover.jpg`,
+          'og:image': `${SITE}/thumbnail.jpg`,
           'og:url': SITE,
           'og:type': 'website',
         };
@@ -38,8 +38,8 @@ export default defineConfig({
       generateBundle() {
         this.emitFile({
           type: 'asset',
-          fileName: 'cover.jpg',
-          source: readFileSync(new URL('./previews/higgsfield-cover.jpg', import.meta.url)),
+          fileName: 'thumbnail.jpg',
+          source: readFileSync(new URL('./previews/higgsfield-thumbnail.jpg', import.meta.url)),
         });
       },
     },
