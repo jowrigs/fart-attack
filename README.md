@@ -26,7 +26,7 @@ npm run build:web # one-page version for hosts that only allow CDN scripts (clau
 | Action | Phone | Keyboard |
 | --- | --- | --- |
 | Jump (tap again in the air to fart-boost) | JUMP button, or tap anywhere | Space / ↑ / W |
-| Fart (hold to keep tooting) | FART button | X / Enter / J |
+| Fart (automatic when an enemy is ahead; press to fire yourself) | FART button | X / Enter / J |
 | Switch fart | Tap the fart icons | Q / E / 1–6 |
 | Pause | ⏸ | P / Esc |
 
@@ -37,6 +37,8 @@ npm run build:web # one-page version for hosts that only allow CDN scripts (clau
 - **Skunkzilla** sends out baby skunks, hops and slams the ground (jump the mud shockwave), turns round to spray stink balls that become stinky clouds, and throws stink fog. While it wiggles its bottom, every hit does double damage.
 - **Music**: a different tune for the menus, each level, each boss and the Unicorn Ride, all synthesized live (no audio files). Turn it on or off with 🎵 on the menu, in Settings or on the pause screen. It drops to a low volume while paused and stops when the tab is hidden.
 - **Six farts** from the ammo sheet: Lil' Tooter, Bubbler, Thunderclap, SBD, SHART, Mega Beanstorm. Each has its own effect and its own synthesized sound.
+- **Auto-fire**: Mason farts automatically whenever an enemy or boss is ahead, using the selected fart (or the cheapest one when there aren't enough beans for it). Turn it off with `autoFire` in `TUNING`.
+- **Enemy packs**: enemies come in groups that get bigger through each level (`enemyRate` and `pack` per level in `config.js`).
 - **Beans** are ammo *and* money: unspent beans are banked at the end of a level.
 - **Fart Lab**: mix two foods to discover new farts. **Fartdex** logs each one with its food origin, power and effect, and hints for the ones you haven't found.
 - **Store** (beans only, no real money): foods, gadgets (Nose Peg, Headphones, Goggles), Fartimals (Stinky the Skunk, Clover the Cow, Doug the Dog), skins, and gear (Bean Blaster, SBD Sneaker, Shart Cannon).

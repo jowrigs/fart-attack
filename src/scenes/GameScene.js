@@ -157,7 +157,7 @@ export class GameScene extends Phaser.Scene {
     Music.play(d.music);
     if (save.runs === 0 && d.num === 1) {
       this.time.delayedCall(1600, () => bus.emit('toast', 'Tap JUMP (or SPACE). Tap again in the air to FART-BOOST!'));
-      this.time.delayedCall(5200, () => bus.emit('toast', 'Tap FART (or X) to blast enemies. Each fart costs beans!'));
+      this.time.delayedCall(5200, () => bus.emit('toast', 'You fart at enemies automatically. Each fart costs beans!'));
       this.time.delayedCall(9000, () => bus.emit('toast', 'Run through happy clouds. Dodge the stinky green ones!'));
     }
     this.emitHud();
@@ -285,6 +285,7 @@ export class GameScene extends Phaser.Scene {
     this.handleKeys();
     this.updatePlayer(now, dt);
     if (this.fartHeld || this.keyFart) this.tryFire(now);
+    else if (TUNING.autoFire && this.autoTarget()) this.tryFire(now, true);
     this.updateBeans(now, dt);
     this.updateEnemies(now);
     if (this.bossState === 'pending' && this.player.x >= this.def.length) this.spawnBoss();
@@ -350,14 +351,27 @@ export class GameScene extends Phaser.Scene {
     return f.cost;
   }
 
-  tryFire(now) {
+  // Auto-fire only when something is there to hit, so beans aren't spent on empty air.
+  autoTarget() {
+    const p = this.player;
+    if (this.boss && this.bossState === 'fight' && this.boss.x - p.x < GAME_W) return true;
+    const y = p.y + 14;
+    return alive(this.enemies).some((e) => !e.dying && e.x > p.x && e.x - p.x < TUNING.autoFireRange && Math.abs(e.y - y) < 120);
+  }
+
+  tryFire(now, auto = false) {
     if (this.over || this.riding || now < this.stunUntil) return;
-    const f = this.unlockedFarts[this.fartIdx];
-    if (!f || now < (this.cool[f.id] || 0)) return;
+    let f = this.unlockedFarts[this.fartIdx];
+    if (!f) return;
+    // Auto-fire drops to the cheapest fart when the chosen one costs more beans than Mason has.
+    if (auto && this.run.beans < this.fartCost(f)) {
+      f = this.unlockedFarts.reduce((a, b) => (this.fartCost(b) < this.fartCost(a) ? b : a));
+    }
+    if (now < (this.cool[f.id] || 0)) return;
     const cost = this.fartCost(f);
     if (this.run.beans < cost) {
       this.cool[f.id] = now + 450;
-      if (now - this.emptyMsgAt > 1400) {
+      if (now - this.emptyMsgAt > (auto ? 5000 : 1400)) {
         this.emptyMsgAt = now;
         Sfx.fart('empty');
         bus.emit('toast', `Not enough beans! ${f.name} needs ${cost}.`);
@@ -1055,11 +1069,17 @@ export class GameScene extends Phaser.Scene {
         break;
       }
       case 'enemy': {
-        const len = 660;
+        // A pack of enemies that grows toward d.pack[1] as the level goes on.
+        const [lo, hi] = d.pack || [1, 2];
+        const n = Math.min(hi, lo + Math.floor((hi - lo + 1) * (prog * 0.6 + r() * 0.5)));
+        let ex = x + 400;
+        for (let i = 0; i < n; i++) {
+          this.spawnEnemy(enemyKind(), ex);
+          ex += 150 + Math.round(r() * 60);
+        }
+        const len = ex - x + 120;
         this.addGround(x, x + len);
-        this.spawnEnemy(enemyKind(), x + 400);
-        this.beanLine(x + 370, GROUND_Y - 150, 3, 30);
-        if (prog > 0.5 && r() < 0.35) this.spawnEnemy(enemyKind(), x + 600);
+        this.beanLine(x + 370, GROUND_Y - 150, 2 + n, 36);
         this.genX = x + len;
         break;
       }
@@ -1106,6 +1126,7 @@ export class GameScene extends Phaser.Scene {
         if (roll2 < 0.45) this.beanLine(x + 80, GROUND_Y - 40, 6 + Math.floor(r() * 4), 42);
         else if (roll2 < 0.8) this.beanArc(x + 100, x + 360, GROUND_Y - 170, 7);
         else this.addCloud(x + len / 2, GROUND_Y - 70, true);
+        if (r() < TUNING.flatEnemyChance) this.spawnEnemy(enemyKind(), x + len - 120);
         this.genX = x + len;
       }
     }

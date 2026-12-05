@@ -471,7 +471,7 @@ function showSettings(confirmReset = false) {
         <h3>How to play</h3>
         <ul>
           <li><b>Jump:</b> the JUMP button, SPACE or ↑. Tap again in mid-air to <b>fart-boost</b> higher.</li>
-          <li><b>Fart:</b> the FART button, X or ENTER. Hold it to keep tooting.</li>
+          <li><b>Fart:</b> automatic whenever an enemy is ahead. The FART button, X or ENTER fires one yourself.</li>
           <li><b>Switch farts:</b> tap the fart icons, or press Q / E / 1-6.</li>
           <li>Land on enemies to <b>stomp</b> them.</li>
           <li>Happy clouds give points. Stinky green clouds steal beans.</li>

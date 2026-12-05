@@ -33,6 +33,9 @@ export const TUNING = {
   unicornChanceBoost: 0.25,
   rideMs: 8000,
   heroX: 250, // where Mason sits on screen
+  autoFire: true, // farts fire by themselves whenever an enemy or boss is ahead
+  autoFireRange: 520, // how far ahead (px) an enemy must be for auto-fire to start
+  flatEnemyChance: 0.4, // chance a plain stretch of ground also has one enemy
 };
 
 // Fart ammo, from the concept sheet. cost = beans per shot.
@@ -136,26 +139,28 @@ export const BOSSES = {
   },
 };
 
+// enemyRate: how often a stretch is an enemy pack. pack: [smallest, biggest] pack size;
+// packs grow toward the biggest size as the level goes on.
 export const LEVELS = [
   {
     id: '1', num: 1, name: 'Bean Fields', theme: 'fields', music: 'fields', length: 13000, speed: 250,
-    enemies: ['minion', 'goat'], enemyRate: 0.45, cloudRate: 0.35, gapRate: 0.28, gapMin: 90, gapMax: 140, platRate: 0.25, fogRate: 0,
+    enemies: ['minion', 'goat'], enemyRate: 0.9, pack: [1, 3], cloudRate: 0.35, gapRate: 0.28, gapMin: 90, gapMax: 140, platRate: 0.25, fogRate: 0,
     blurb: 'Sunny fields full of beans... and grumpy goats.',
   },
   {
     id: '2', num: 2, name: 'Cafeteria Chaos', theme: 'cafeteria', music: 'cafeteria', length: 16000, speed: 270,
-    enemies: ['bully', 'lunchlady', 'minion'], enemyRate: 0.6, cloudRate: 0.45, gapRate: 0.25, gapMin: 100, gapMax: 165, platRate: 0.25, fogRate: 0,
+    enemies: ['bully', 'lunchlady', 'minion'], enemyRate: 1.1, pack: [2, 4], cloudRate: 0.45, gapRate: 0.25, gapMin: 100, gapMax: 165, platRate: 0.25, fogRate: 0,
     blurb: 'Bullies, burps and toxic lunch ladies. Bring headphones!',
   },
   {
     id: '3', num: 3, name: 'Skunk Swamp', theme: 'swamp', music: 'swamp', length: 13000, speed: 280,
-    enemies: ['skunklet', 'minion', 'goat'], enemyRate: 0.6, cloudRate: 0.55, gapRate: 0.3, gapMin: 100, gapMax: 170, platRate: 0.3, fogRate: 0.05,
+    enemies: ['skunklet', 'minion', 'goat'], enemyRate: 1.1, pack: [2, 4], cloudRate: 0.55, gapRate: 0.3, gapMin: 100, gapMax: 170, platRate: 0.3, fogRate: 0.05,
     boss: 'skunk',
     blurb: `Mucky mud, stinky clouds and ${NAMES.villain}'s pet skunk. Pack nose pegs!`,
   },
   {
     id: '4', num: 4, name: 'Stink Storm', theme: 'storm', music: 'storm', length: 14000, speed: 290,
-    enemies: ['minion', 'goat', 'bully', 'lunchlady', 'skunklet'], enemyRate: 0.65, cloudRate: 0.5, gapRate: 0.3, gapMin: 110, gapMax: 185, platRate: 0.25, fogRate: 0.12,
+    enemies: ['minion', 'goat', 'bully', 'lunchlady', 'skunklet'], enemyRate: 1.2, pack: [2, 5], cloudRate: 0.5, gapRate: 0.3, gapMin: 110, gapMax: 185, platRate: 0.25, fogRate: 0.12,
     boss: 'flatulor',
     blurb: `Fog, storms and ${NAMES.villain} himself. Bring goggles!`,
   },
@@ -163,7 +168,7 @@ export const LEVELS = [
 
 export const ENDLESS = {
   id: 'endless', num: 0, name: 'Endless Toot', theme: 'fields', music: 'fields', length: Infinity, speed: 260, speedMax: 430, endless: true,
-  enemies: ['minion', 'goat', 'bully', 'lunchlady', 'skunklet'], enemyRate: 0.5, cloudRate: 0.4, gapRate: 0.28, gapMin: 90, gapMax: 175, platRate: 0.22, fogRate: 0.05,
+  enemies: ['minion', 'goat', 'bully', 'lunchlady', 'skunklet'], enemyRate: 1.0, pack: [1, 5], cloudRate: 0.4, gapRate: 0.28, gapMin: 90, gapMax: 175, platRate: 0.22, fogRate: 0.05,
   blurb: 'How far can you toot? Banks every bean you hold.',
 };
 
